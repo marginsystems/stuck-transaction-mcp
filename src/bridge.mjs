@@ -22,6 +22,7 @@ function parseJson(text) {
 export function normalizeMcpUrl(raw) {
   const url = new URL(raw.trim());
   if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error(`Unsupported URL protocol: ${url.protocol}`);
+  if (url.username || url.password) throw new Error("The URL must not contain a user name or a password.");
   url.pathname = url.pathname.replace(/\/+$/, "") || "/mcp";
   return url.toString();
 }
@@ -76,6 +77,8 @@ function parseEventStream(text) {
 }
 
 export async function forwardRpcMessage(message, { url, agreedVersion, fetchImpl = fetch }) {
+  const { origin, pathname } = new URL(url);
+  const address = `${origin}${pathname}`;
   const isRequest = Object.hasOwn(message, "id") && !("result" in message) && !("error" in message);
   const fail = (text) => (isRequest ? rpcError(message.id, -32603, text) : null);
 
@@ -95,14 +98,14 @@ export async function forwardRpcMessage(message, { url, agreedVersion, fetchImpl
     });
     text = await response.text();
   } catch (error) {
-    return fail(`Could not reach ${url}: ${reasonOf(error)}`);
+    return fail(`Could not reach ${address}: ${reasonOf(error)}`);
   }
   if (!isRequest) return null;
 
   const isStream = (response.headers.get("Content-Type") ?? "").toLowerCase().includes("text/event-stream");
   const answers = isStream ? parseEventStream(text) : [parseJson(text)].filter(isAnswer);
   const answer = answers.find(({ id }) => (id ?? message.id) === message.id);
-  if (!answer) return fail(`${url} answered with HTTP ${response.status} and no JSON-RPC message for this request.`);
+  if (!answer) return fail(`${address} answered with HTTP ${response.status} and no JSON-RPC message for this request.`);
   return { ...answer, jsonrpc: "2.0", id: message.id };
 }
 

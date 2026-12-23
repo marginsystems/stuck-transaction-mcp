@@ -27,6 +27,12 @@ describe("the address", () => {
     assert.throws(() => normalizeMcpUrl("ftp://a.test"), /Unsupported URL protocol/);
     assert.throws(() => normalizeMcpUrl("not an address"), /Invalid URL/);
   });
+
+  it("holds no user name or password", () => {
+    for (const secret of ["https://someone:token@a.test/mcp", "https://token@a.test/mcp"]) {
+      assert.throws(() => normalizeMcpUrl(secret), { message: "The URL must not contain a user name or a password." });
+    }
+  });
 });
 
 describe("the protocol headers", () => {
@@ -80,6 +86,14 @@ describe("one message", () => {
     assert.match((await send(ping, () => json(null))).error.message, /no JSON-RPC message/);
     assert.match((await send(ping, () => json({ error: "blocked" }, 403))).error.message, /HTTP 403 and no JSON-RPC message/);
     assert.match((await send(ping, () => json({ jsonrpc: "2.0", id: 9, result: {} }))).error.message, /no JSON-RPC message for this request/);
+  });
+
+  it("becomes an error that leaves out what follows the path of the address", async () => {
+    const url = normalizeMcpUrl("https://a.test/mcp?key=token");
+    const down = await forwardRpcMessage(ping, { url, fetchImpl: async () => Promise.reject(new Error("no route")) });
+    assert.equal(down.error.message, "Could not reach https://a.test/mcp: no route");
+    const refused = await forwardRpcMessage(ping, { url, fetchImpl: async () => new Response("no", { status: 401 }) });
+    assert.match(refused.error.message, /^https:\/\/a\.test\/mcp answered with HTTP 401/);
   });
 
   it("becomes an error when the server stalls", async (context) => {
