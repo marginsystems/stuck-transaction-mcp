@@ -1,0 +1,10 @@
+{
+  "name": "stuck-transaction",
+  "version": "1.0.0",
+  "description": "MCP server: find out why a Bitcoin, Ethereum, Solana or Tron transaction has not arrived, and what to do about it without paying twice.",
+  "mcpServers": {
+    "stuck-transaction": {
+      "httpUrl": "https://hashlore.com/mcp"
+    }
+  }
+}

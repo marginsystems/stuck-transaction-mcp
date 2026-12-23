@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.marginsystems/stuck-transaction",
+  "title": "Stuck Transactions by Hashlore",
+  "description": "Why a Bitcoin, Ethereum or Solana transaction has not arrived, and what is safe to do next.",
+  "websiteUrl": "https://hashlore.com/tools/stuck-transaction",
+  "icons": [
+    {
+      "src": "https://hashlore.com/hashlore-android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/marginsystems/stuck-transaction-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hashlore.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "stuck-transaction-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STUCK_TRANSACTION_MCP_URL",
+          "description": "Another MCP address (default: https://hashlore.com/mcp)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

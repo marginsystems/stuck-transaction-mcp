@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stuck-transaction": {
+      "type": "http",
+      "url": "https://hashlore.com/mcp"
+    }
+  }
+}

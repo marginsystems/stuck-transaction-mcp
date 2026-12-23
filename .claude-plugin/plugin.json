@@ -1,0 +1,13 @@
+{
+  "name": "stuck-transaction",
+  "version": "1.0.0",
+  "description": "MCP server: find out why a Bitcoin, Ethereum, Solana or Tron transaction has not arrived, and what to do about it without paying twice.",
+  "author": {
+    "name": "Margin Systems",
+    "url": "https://hashlore.com"
+  },
+  "homepage": "https://hashlore.com/tools/stuck-transaction",
+  "repository": "https://github.com/marginsystems/stuck-transaction-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "bitcoin", "ethereum", "solana", "mempool", "pending-transaction", "rbf", "cpfp", "nonce"]
+}
