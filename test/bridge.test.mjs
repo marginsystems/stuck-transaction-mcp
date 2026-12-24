@@ -183,16 +183,21 @@ describe("the bridge", () => {
   it("sends the messages of a batch one by one and answers them together", async () => {
     const list = { jsonrpc: "2.0", id: 2, method: "tools/list" };
     const reply = (message) => (message.id === 2 ? new Response("busy", { status: 503 }) : serve(message));
-    const { seen, answers } = await run([[modern("ping"), note, list], [note]], reply);
+    const { seen, answers } = await run([[modern("ping"), note, list]], reply);
     assert.deepEqual(seen.map(([, method, version]) => [method, version]), [
       ["ping", "2026-07-28"],
       ["notifications/initialized", undefined],
       ["tools/list", undefined],
-      ["notifications/initialized", undefined],
     ]);
     assert.equal(answers.length, 1);
     const [[pong, failed]] = answers;
     assert.deepEqual(pong, { jsonrpc: "2.0", id: 1, result: { ok: true } });
     assert.deepEqual([failed.id, failed.error.code], [2, -32603]);
+  });
+
+  it("writes nothing for a batch without a request", async () => {
+    const { seen, answers } = await run([[note, note]]);
+    assert.equal(seen.length, 2);
+    assert.deepEqual(answers, []);
   });
 });
