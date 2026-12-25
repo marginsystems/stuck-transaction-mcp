@@ -3,6 +3,8 @@
 [![npm version](https://img.shields.io/npm/v/stuck-transaction-mcp.svg)](https://www.npmjs.com/package/stuck-transaction-mcp)
 [![CI](https://github.com/marginsystems/stuck-transaction-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/marginsystems/stuck-transaction-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-marginsystems-stuck-transaction-mcp-47df7268/badge.svg)](https://www.tensorblock.co/mcp/servers/github-marginsystems-stuck-transaction-mcp-47df7268)
+
 
 An MCP server that finds out why a crypto transaction has not arrived, and what to do about it without paying twice.
 
